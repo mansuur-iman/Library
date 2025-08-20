@@ -1,18 +1,18 @@
 let myLibrary = [];
 
-class Book{
-  constructor(title,author,pages,read){
+class Book {
+  constructor(title, author, pages, read) {
     this.id = crypto.randomUUID();
     this.title = title;
     this.author = author;
     this.pages = pages;
     this.read = read;
-  };
+  }
 
-  toggle(){
-    return this.read = !this.read;
-  };
-};
+  toggle() {
+    return (this.read = !this.read);
+  }
+}
 
 function addBookToLibrary(title, author, pages, read) {
   const book = new Book(title, author, pages, read);
@@ -23,10 +23,10 @@ function displayBooks() {
   const libraryContainer = document.querySelector("#library");
   libraryContainer.innerHTML = "";
 
-  myLibrary.forEach(book => {
+  myLibrary.forEach((book) => {
     const card = document.createElement("div");
     card.classList.add("book-card");
-    card.setAttribute("data-id", book.id); 
+    card.setAttribute("data-id", book.id);
     card.innerHTML = `
       <h2>${book.title}</h2>
       <p>Author: ${book.author}</p>
@@ -38,11 +38,10 @@ function displayBooks() {
     libraryContainer.appendChild(card);
   });
 
-  
-  document.querySelectorAll(".toggle-btn").forEach(button => {
+  document.querySelectorAll(".toggle-btn").forEach((button) => {
     button.addEventListener("click", (e) => {
       const id = e.target.parentElement.getAttribute("data-id");
-      const book = myLibrary.find(book => book.id === id);
+      const book = myLibrary.find((book) => book.id === id);
       if (book) {
         book.toggle();
         displayBooks();
@@ -50,11 +49,10 @@ function displayBooks() {
     });
   });
 
-  
-  document.querySelectorAll(".remove").forEach(button => {
+  document.querySelectorAll(".remove").forEach((button) => {
     button.addEventListener("click", (e) => {
       const id = e.target.parentElement.getAttribute("data-id");
-      myLibrary = myLibrary.filter(book => book.id !== id);
+      myLibrary = myLibrary.filter((book) => book.id !== id);
       displayBooks();
     });
   });
@@ -75,10 +73,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const pages = document.querySelector("#pages").value.trim();
     const read = document.querySelector("#read").checked;
 
-      if (isNaN(pages) || Number(pages) <= 0) {
-        alert("Please enter a valid number for pages");
-        return;
-      }
+    if (isNaN(pages) || Number(pages) <= 0) {
+      alert("Please enter a valid number for pages");
+      return;
+    }
 
     if (title && author && pages > 0) {
       addBookToLibrary(title, author, pages, read);
@@ -89,7 +87,6 @@ document.addEventListener("DOMContentLoaded", () => {
       return "please fill in all the fields";
     }
   });
-  
 });
 
 addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 310, true);
@@ -98,9 +95,3 @@ addBookToLibrary("To Kill a Mockingbird", "Harper Lee", 281, true);
 addBookToLibrary("Clean Code", "Robert C. Martin", 464, false);
 addBookToLibrary("The Pragmatic Programmer", "Andrew Hunt", 352, false);
 displayBooks();
-
-
-
-       
-  
-
